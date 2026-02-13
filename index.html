@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 For you my love — Valentine Envelope & Book with Images</title>
+    <!-- Poppins + Great Vibes for elegant valentine feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffe6ec 0%, #ffd5dc 100%);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* soft floating heart background */
+        body::before {
+            content: "💌💌💌💌💌💌💌💌💌💌";
+            position: absolute;
+            top: 5px;
+            left: 0;
+            width: 100%;
+            font-size: 2.5rem;
+            color: rgba(200, 80, 100, 0.08);
+            white-space: nowrap;
+            letter-spacing: 25px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .main-container {
+            max-width: 1300px;
+            width: 100%;
+            position: relative;
+            z-index: 30;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ===== 💌 LOVE LETTER ENVELOPE DESIGN ===== */
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin: 0.5rem 0 2rem;
+            cursor: pointer;
+            perspective: 1400px;
+        }
+
+        #envelopeTrigger {
+            display: none;
+        }
+
+        .love-letter-envelope {
+            position: relative;
+            width: 100%;
+            background: #fff5f7;
+            background: linear-gradient(145deg, #fff9fb, #ffedf0);
+            border-radius: 30px 60px 30px 60px;
+            box-shadow: 0 40px 50px -15px rgba(180, 70, 90, 0.3);
+            border: 3px solid #ffb6c1;
+            border-bottom: 24px solid #ff9aab;
+            border-right: 20px solid #ffa5b2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2.2rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .love-letter-envelope::before {
+            content: "💌";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5rem;
+            color: #c43a4c;
+            text-shadow: 0 5px 15px rgba(255, 80, 120, 0.6);
+            z-index: 40;
+            filter: drop-shadow(0 8px 6px rgba(160, 50, 70, 0.3));
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            background: inherit;
+            border-radius: 45px 45px 0 0;
+            border-bottom: 4px solid #ffb0bd;
+            transform: rotateX(18deg);
+            transform-origin: top;
+            box-shadow: 0 -15px 25px rgba(200, 90, 110, 0.2);
+            z-index: 5;
+        }
+
+        .envelope-flap::after {
+            content: "❤️";
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3.2rem;
+            color: #d43f5a;
+            text-shadow: 0 2px 15px #ff99aa;
+            background: rgba(255, 245, 245, 0.9);
+            padding: 5px 25px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 2px solid #ffc0cb;
+            box-shadow: 0 6px 0 #b34a5a;
+        }
+
+        .heart-stamp {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            font-size: 3.5rem;
+            transform: rotate(20deg);
+            opacity: 0.8;
+            filter: drop-shadow(0 6px 4px rgba(0,0,0,0.1));
+        }
+
+        .flower-stamp {
+            position: absolute;
+            bottom: 30px;
+            left: 35px;
+            font-size: 3.2rem;
+            transform: rotate(-15deg);
+            opacity: 0.8;
+            filter: drop-shadow(0 6px 4px rgba(0,0,0,0.1));
+        }
+
+        .wax-seal {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 3.8rem;
+            transform: rotate(-10deg);
+            opacity: 0.9;
+            filter: drop-shadow(0 4px 6px rgba(140, 40, 60, 0.4));
+        }
+
+        .envelope-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            z-index: 30;
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .envelope-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5.2rem;
+            color: #782a3e;
+            text-shadow: 3px 3px 0 #ffe0e5, 8px 8px 30px rgba(180, 50, 70, 0.3);
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .envelope-sub {
+            font-size: 2rem;
+            color: #a03a4f;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0.6rem 2.2rem;
+            border-radius: 80px 20px 80px 20px;
+            backdrop-filter: blur(5px);
+            border: 2px solid #ffb3c1;
+            margin: 0.8rem 0;
+            box-shadow: 0 6px 0 #e07a8a;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .envelope-btn {
+            background: radial-gradient(circle at 30% 30%, #ff6f8a, #c43852);
+            border: none;
+            padding: 1.3rem 4.5rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            font-family: 'Great Vibes', cursive;
+            border-radius: 150px 40px 150px 40px;
+            box-shadow: 0 22px 0 #6d2633, 0 30px 45px #ff8095;
+            cursor: pointer;
+            transition: 0.07s ease;
+            margin: 1.8rem 0 1rem;
+            border: 3px solid #fff0f0;
+            letter-spacing: 6px;
+            text-shadow: 0 4px 8px #3f121b;
+            position: relative;
+        }
+
+        .envelope-btn:active {
+            transform: translateY(18px);
+            box-shadow: 0 4px 0 #4f1a23, 0 30px 45px #ff8095;
+        }
+
+        .envelope-btn:hover {
+            background: radial-gradient(circle at 30% 30%, #ff879f, #b32e48);
+            transform: scale(1.02);
+        }
+
+        .click-hint {
+            color: #5a1e2b;
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            border: 2px solid #ffb6c1;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        /* ===== FOLDED LETTER ===== */
+        .foldable-letter-container {
+            display: none;
+            width: 100%;
+            margin-top: 1.5rem;
+            animation: unfoldIn 0.8s;
+        }
+
+        @keyframes unfoldIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        #envelopeTrigger:checked ~ .foldable-letter-container {
+            display: block;
+        }
+
+        #envelopeTrigger:checked ~ .envelope-wrapper {
+            display: none;
+        }
+
+        .fold-letter {
+            background: #fffdfa;
+            background-image: radial-gradient(circle at 15% 40%, rgba(255, 190, 200, 0.2) 2px, transparent 3px);
+            background-size: 35px 35px;
+            max-width: 750px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 2.5rem;
+            border-radius: 30px 8px 30px 8px;
+            box-shadow: 0 30px 40px #c96a7a;
+            border: 2px solid #ffb0bd;
+            border-bottom: 14px solid #ff7e93;
+            border-right: 12px solid #ff8ca1;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .fold-letter:hover {
+            transform: scale(1.01);
+            box-shadow: 0 35px 50px #b35264;
+        }
+
+        .fold-letter h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #8a2a45;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px dashed #ff9aab;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .open-inside-btn {
+            background: #ff879d;
+            padding: 1.2rem 3.2rem;
+            border-radius: 70px 20px 70px 20px;
+            color: white;
+            font-size: 1.9rem;
+            font-family: 'Great Vibes', cursive;
+            border: none;
+            box-shadow: 0 12px 0 #9e3e50;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            display: inline-block;
+            transition: 0.05s;
+            border: 2px solid #ffefef;
+        }
+
+        .open-inside-btn:active {
+            transform: translateY(10px);
+            box-shadow: 0 2px 0 #9e3e50;
+        }
+
+        /* ===== SECOND CHECKBOX ===== */
+        #fullContentTrigger {
+            display: none;
+        }
+
+        .full-content-section {
+            display: none;
+            width: 100%;
+            animation: appearFull 0.9s;
+        }
+
+        @keyframes appearFull {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        #fullContentTrigger:checked ~ .full-content-section {
+            display: block;
+        }
+
+        #fullContentTrigger:checked ~ .fold-letter {
+            display: none;
+        }
+
+        /* ===== PERFECTLY SIZED FULL-SCREEN BOOK ===== */
+        .portrait-book-wrapper {
+            background: #ffe1e7;
+            padding: 1.8rem 1.5rem;
+            border-radius: 50px 20px 50px 20px;
+            box-shadow: 0 25px 35px #c9697a;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 1.5rem;
+        }
+
+        .portrait-book {
+            position: relative;
+            display: flex;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 680px;
+            aspect-ratio: 4/5;
+            pointer-events: none;
+            transform-style: preserve-3d;
+            transition: translate 1s;
+            translate: calc(min(var(--c,0), 1) * 50%) 0%;
+            rotate: 1 0 0 18deg;
+            font-size: 1.2rem;
+        }
+
+        .page {
+            --thickness: 4;
+            flex: none;
+            display: flex;
+            width: 100%;
+            height: 100%;
+            font-size: 1.9cqmin;
+            pointer-events: all;
+            user-select: none;
+            transform-style: preserve-3d;
+            transform-origin: left center;
+            transition: transform 1s, rotate 1s ease-in;
+            translate: calc(var(--i) * -100%) 0px 0px;
+            transform: translateZ(calc((var(--c,0) - var(--i) - 0.5) * calc(var(--thickness) * 0.23cqmin)));
+            rotate: 0 1 0 calc(clamp(0, var(--c,0) - var(--i), 1) * -180deg);
+        }
+
+        .front, .back {
+            position: relative;
+            flex: none;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
+            background-color: #fffbfc;
+            border: 1px solid #ffcad2;
+            box-shadow: 0 0.6em 1.2em -0.2em rgba(160, 60, 80, 0.2);
+            padding: 2em 1.8em;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            scrollbar-width: thin;
+            scrollbar-color: #ff99aa #ffecf0;
+        }
+
+        .front::-webkit-scrollbar, .back::-webkit-scrollbar {
+            width: 6px;
+        }
+        .front::-webkit-scrollbar-track, .back::-webkit-scrollbar-track {
+            background: #ffecf0;
+            border-radius: 10px;
+        }
+        .front::-webkit-scrollbar-thumb, .back::-webkit-scrollbar-thumb {
+            background: #ff99aa;
+            border-radius: 10px;
+        }
+
+        .back {
+            translate: -100% 0;
+            rotate: 0 1 0 180deg;
+            background-image: linear-gradient(to right, #fff7f9 80%, #ffedf0 100%);
+        }
+
+        .front {
+            background: linear-gradient(to left, #fff7f9 80%, #ffedf0 100%);
+        }
+
+        .front::after, .back::after {
+            position: absolute;
+            bottom: 0.6em;
+            counter-increment: page;
+            content: counter(page) ".";
+            font-size: 0.9em;
+            color: #c45f72;
+        }
+        .front::after { right: 1em; }
+        .back::after { left: 1em; }
+
+        .cover {
+            background: radial-gradient(circle at 80% 20%, #b84c5e, #852f40);
+            color: white;
+        }
+        .cover h1, .cover h2, .cover p {
+            color: white;
+            text-shadow: 0 2px 6px #280a10;
+        }
+
+        .front h2, .back h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            color: #83243b;
+        }
+        .front p, .back p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #641f2e;
+            margin-bottom: 0.8rem;
+        }
+        .front h1, .back h1 {
+            font-size: 1.9rem;
+        }
+
+        /* ===== IMAGE STYLES FOR BOOK PAGES ===== */
+        .book-image {
+            width: 100%;
+            height: auto;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 20px 5px 20px 5px;
+            border: 4px solid white;
+            box-shadow: 0 8px 15px rgba(170, 60, 80, 0.3);
+            margin: 0.5rem 0 1rem 0;
+            transition: transform 0.3s;
+        }
+        
+        .book-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-caption {
+            font-size: 1rem;
+            color: #a03a4f;
+            font-weight: 600;
+            background: rgba(255, 230, 235, 0.7);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-top: 0.3rem;
+            border: 1px solid #ffa5b2;
+        }
+
+        /* ===== GALLERY ===== */
+        .open-gallery-btn {
+            background: #e6536f;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.7rem;
+            font-family: 'Great Vibes', cursive;
+            color: white;
+            border-radius: 80px 20px 80px 20px;
+            box-shadow: 0 12px 0 #812b39, 0 15px 25px #d65a6c;
+            cursor: pointer;
+            transition: 0.05s linear;
+            margin: 1.5rem 0 0.8rem;
+            border: 2px solid #ffe9e9;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .open-gallery-btn:active {
+            transform: translateY(10px);
+            box-shadow: 0 3px 0 #812b39, 0 20px 30px #d65a6c;
+        }
+
+        #galleryTrigger {
+            display: none;
+        }
+
+        .gallery-pavilion {
+            display: none;
+            width: 100%;
+            background: rgba(255, 240, 243, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 70px 20px 70px 20px;
+            padding: 2rem 1.5rem;
+            margin-top: 1.5rem;
+            border: 3px solid #ffa0b0;
+            box-shadow: 0 25px 30px #c96a7a;
+            animation: fadeGallery 0.7s;
+        }
+
+        @keyframes fadeGallery {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        #galleryTrigger:checked ~ .gallery-pavilion {
+            display: block;
+        }
+
+        .gallery-title {
+            font-size: 2.5rem;
+            font-family: 'Great Vibes', cursive;
+            color: #771f35;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #ff879b;
+            padding-bottom: 0.6rem;
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .valentine-card {
+            background: white;
+            width: 200px;
+            border-radius: 30px 10px 30px 10px;
+            padding: 1rem 0.8rem;
+            box-shadow: 0 15px 20px #d97886;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid #ffa7b5;
+        }
+
+        .image-frame {
+            width: 150px;
+            height: 150px;
+            background: #ffdbe0;
+            border-radius: 25px 5px 25px 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 4rem;
+            border: 4px solid white;
+            outline: 2px solid #ff6f7e;
+            margin-bottom: 0.6rem;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #c92145;
+            font-weight: bold;
+            flex-direction: column;
+        }
+
+        .day-label {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #5a1e2c;
+            background: #ffe2e7;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px 8px 30px 8px;
+            border: 2px solid #ff7f96;
+            margin-top: 0.3rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        .close-fold-btn, .close-gallery-btn {
+            background: #ff7a92;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 6px 0 #ab4152;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.05s;
+            display: inline-block;
+        }
+        .close-fold-btn:active, .close-gallery-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #ab4152;
+        }
+
+        .close-gallery-btn {
+            background: #c95c6e;
+            margin-top: 1.5rem;
+        }
+
+        label { cursor: pointer; }
+
+        .footer-love {
+            margin-top: 2rem;
+            color: #862a3c;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* floating emojis */
+        .float-emoji {
+            position: absolute;
+            font-size: 2.8rem;
+            opacity: 0;
+            animation: floatEmojis 10s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 60;
+        }
+        @keyframes floatEmojis {
+            0% { transform: translateY(50px); opacity: 0; }
+            15% { opacity: 1; }
+            50% { transform: translateY(-100px) rotate(20deg); opacity: 0.8; }
+            85% { opacity: 1; }
+            100% { transform: translateY(50px); opacity: 0; }
+        }
+
+        /* Music control */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(190, 70, 90, 0.95);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px 20px 60px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 20px rgba(140, 40, 60, 0.5);
+            border: 2px solid #fff3f3;
+            z-index: 100;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .music-btn {
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b32d4a;
+            font-size: 1.3rem;
+            cursor: pointer;
+            border: 2px solid #ffb6c1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== 🎵 LOCAL MP3 FILE - PLAYS 100% AUTOMATICALLY ========= -->
+<audio id="loveSong" loop autoplay preload="auto">
+    <source src="love-song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element. Please download the song and place it as "love-song.mp3" next to this file.
+</audio>
+
+<!-- MUSIC CONTROL BUTTON -->
+<div class="music-control">
+    <span class="music-note">🎵</span>
+    <span style="font-family:'Great Vibes'; font-size:1.4rem;">Main Agar Kahoon</span>
+    <button id="musicToggleBtn" class="music-btn" onclick="toggleMusic()">⏸️</button>
+</div>
+
+<div class="main-container">
+    <!-- ===== STEP 1: 💌 LOVE LETTER ENVELOPE ===== -->
+    <input type="checkbox" id="envelopeTrigger" hidden>
+    <div class="envelope-wrapper">
+        <label for="envelopeTrigger" class="love-letter-envelope">
+            <div class="envelope-flap"></div>
+            <div class="heart-stamp">❤️‍🔥</div>
+            <div class="flower-stamp">🌹</div>
+            <div class="wax-seal">💮</div>
+            <div class="envelope-content">
+                <span class="envelope-title">A letter for you</span>
+                <div class="envelope-sub">from your baban ❤️</div>
+                <div style="font-size:4rem; margin:0.5rem; display:flex; gap:1rem;">
+                    <span>💌</span>
+                    <span>💘</span>
+                    <span>💌</span>
+                </div>
+                <div class="envelope-btn">💖 For you my love 💖</div>
+                <span class="click-hint">
+                    <span>💌</span> click to open the envelope <span>💌</span>
+                </span>
+            </div>
+        </label>
+    </div>
+
+    <!-- ===== STEP 2: FOLDED LETTER ===== -->
+    <div class="foldable-letter-container">
+        <input type="checkbox" id="fullContentTrigger" hidden>
+        <label for="fullContentTrigger" class="fold-letter">
+            <h2>💗 My dearest Susmita 💗</h2>
+            <p style="font-size:1.6rem; font-family:'Great Vibes';">A letter sealed with my heart...</p>
+            <p style="font-size:1.2rem;">Every word in this book is for you. Every picture holds a day of our love. I have written all my feelings, page by page.</p>
+            <div style="font-size:3rem; margin:1.2rem 0;">💞📖💞</div>
+            <span class="open-inside-btn">✨ open the letter ✨</span>
+            <p style="font-size:1.1rem; margin-top:1.5rem; color:#96304a;">❤️ the song is playing now ❤️</p>
+        </label>
+
+        <!-- ===== STEP 3: FULL CONTENT - BOOK WITH ALL LONG TEXTS AND IMAGES ===== -->
+        <div class="full-content-section">
+            <div class="fold-container" style="background: #fff5f7; border-radius: 50px 20px 50px 20px; padding: 1.8rem 1.5rem; box-shadow: inset 0 -6px 0 #ffb3c1, inset 0 0 30px #ffe2e7, 0 25px 35px #cf7e8c; border: 2px solid #ffa5b2;">
+                <div class="fold-header" style="display: flex; justify-content: space-between; align-items: center; color: #972e45; font-size: 2rem; border-bottom: 3px dashed #ff8ea2; padding-bottom: 0.6rem; margin-bottom: 1.5rem; font-family: 'Great Vibes', cursive;">
+                    <span>💗 you opened my heart 💗</span>
+                    <span style="font-size:2.5rem;">📖💞</span>
+                </div>
+
+                <!-- ===== PORTRAIT BOOK WITH COMPLETE, FULL-LENGTH LETTERS AND IMAGES ===== -->
+                <div class="portrait-book-wrapper">
+                    <div class="portrait-book" id="portraitBook" style="--c:0;">
+                        <!-- PAGE 1: COVER & FULL BEGINNING -->
+                        <div class="page" style="--i:0;">
+                            <div class="front cover">
+                                <h1 style="color:white; font-family:'Great Vibes'; font-size:2.8rem;">A Message for You</h1>
+                                <h1 style="color:#ffdbdb; font-size:2.2rem;">My love Susmita (mum mum sona bou❤️)</h1>
+                                <p style="color:#ffecec; font-size:1.8rem;">from your baban</p>
+                                <h1 style="font-size:5rem;">❤️</h1>
+                            </div>
+                            <div class="back">
+                                <h2>A Special Beginning ❤️✨</h2>
+                                <!-- IMAGE 1: Rose Day -->
+                                <!--<img src="images/love.jpg" alt="Rose Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">-->
+                                <div class="image-caption" style="display:none;">🌹 Rose Day</div>
+                                <p style="font-size:1.05rem; line-height:1.6;">From the moment your name appeared on my screen, something shifted. Not in the loud, dramatic way of fireworks or orchestral swells—but softly, like the first rays of dawn slipping through curtains, quiet and sure. I didn't know then that I was witnessing the beginning of us.<br><br>Some people walk into our lives unannounced, like a gentle breeze on an otherwise ordinary day. You didn't knock. You simply arrived. And somehow, without trying, you turned the ordinary into something sacred. 💖<br><br>That first conversation—I remember it like a line from a favorite poem. There was an ease to it, a rhythm that felt less like meeting and more like remembering. As if somewhere, in some quiet corner of the universe, my soul had already whispered your name. You didn't just speak to me—you spoke with me, in a language that needed no translation.<br><br>And from that moment, you stood out. Not because you were loud, but because you were real. In a world that often skims the surface, you dove deep. You listened. You noticed the small things. You made me feel seen in a way I hadn't realized I'd been longing for.<br><br>Every message, every laugh, every shared silence across the distance—it all began there, in that unassuming beginning. And now, looking back, I see it clearly: you were never just a conversation. You were a quiet turning point. A gentle before and after.💖</p>
+                                <p style="font-size:1.3rem; font-weight:bold;">I Love You💖</p>
+                            </div>
+                        </div>
+                        <!-- PAGE 2: STRANGERS TO SOMETHING SPECIAL -->
+                        <div class="page" style="--i:1;">
+                            <div class="front">
+                                <h2>Strangers to Something Special ❤️✨</h2>
+                                <!-- IMAGE 2: Propose Day 
+                                <img src="images/image-2.jpg" alt="Propose Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">💍 Propose Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">It's strange, isn't it? To think that only a few sunrises ago, your name was still a stranger to my lips. You were just another face in the stream of college life, someone I might have passed a thousand times without knowing the universe you carry within you.<br><br>And then, somehow—through the quiet magic of fate disguised as circumstance—our paths tilted toward each other. Maybe it was a shared glance across a crowded corridor, a message sent on a whim, or simply the right words finding the right moment. However it happened, the universe folded time just enough to let us meet. 💖<br><br>In just a handful of days, everything has shifted. What began as unfamiliar has bloomed into something I now can't imagine being without. You've gone from a name on a screen to a warmth in my chest. From a stranger to a gentle presence I find myself looking forward to, again and again.<br><br>And now I realize—you are absolutely amazing.<br><br>Not just in the obvious ways, though there are many. But in the quiet ones, too. The way you respond with thoughtfulness. The way your words carry kindness, even in simplicity. The way you exist in the world with a quiet authenticity that makes people around you feel a little more at ease, a little more seen.<br><br>I didn't expect this. I didn't expect you. And maybe that's why it feels so profound—because the most beautiful things in life often arrive unannounced, wearing the face of ordinary days.<br><br>From strangers to something special. From "hello" to "I can't stop thinking about you." From college corridors to a place in my heart I didn't know was waiting for someone like you.<br><br>And it's only the beginning. 💖</p>
+                            </div>
+                            <div class="back">
+                                <!--<h2>Rose Day Memories 🌹</h2>
+                              IMAGE 1 again on back - Rose Day -->
+                                <img src="images/love3.jpg" alt="Rose Day" ><!--class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"-->
+                               <!-- <div class="image-caption" style="display:none;">🌹 Rose Day - the first bloom</div>
+                                <p style="font-size:1.05rem; line-height:1.6;">Every rose reminds me of you. Beautiful, delicate, and full of warmth. The first day of our Valentine week, and the beginning of something beautiful. 💕</p>-->
+                            </div>
+                        </div>
+                        <!-- PAGE 3: THE MAGIC OF YOU -->
+                        <div class="page" style="--i:2;">
+                            <div class="front">
+                                <h2>The Magic of You ✨💖</h2>
+                                <!-- IMAGE 3: Chocolate Day 
+                                <img src="images/image-3.jpg" alt="Chocolate Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">🍫 Chocolate Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">There is something about you that defies explanation—not because words fail, but because you are the kind of beautiful that language can only ever hope to trace around. I can describe the edges, the shimmer, the warmth. But the heart of you? That remains a quiet miracle I can only witness, never quite capture. ✨💖<br><br>It's in the way your eyes hold light differently. Not just the sparkle, but the depth beneath it—like galaxies resting in stillness, like morning dew catching the first breath of sun. When you look at something with curiosity, with kindness, with quiet joy, your eyes don't just see. They shine. And in that shine, the world becomes a little more magical.<br><br>And your smile. Oh, your smile. 💕<br><br>It doesn't just brighten your face—it radiates. It's the kind of warmth that doesn't need to try. Gentle, unhurried, real. It softens edges, mends silences, and makes people feel, even for a moment, that everything is going to be okay. Your smile is a homecoming. A quiet sunrise after a long night. It lingers in the heart long after it's left your lips.<br><br>But your beauty is more than what the eyes can hold.<br><br>It lives in the way you listen—not just to respond, but to understand. In the patience you carry like a quiet flame. In the kindness that seems to flow from you effortlessly, as naturally as breathing. You move through the world not with noise, but with presence. And somehow, without trying, you leave every space a little warmer than you found it.<br><br>You are not just beautiful. You are a masterpiece.<br><br>Not the kind framed in gold and hung in stillness—but the kind painted in soft brushstrokes across ordinary moments. The kind that reveals itself slowly, tenderly, each day showing a new layer, a new hue, a new reason to pause and marvel.<br><br>Some people are art just by existing. And you, my love, are proof of that. ✨💖💕</p>
+                            </div>
+                            <div class="back">
+                                <h2>Strength Within You 💫</h2>
+                                <!-- IMAGE 4: Teddy Day 
+                                <img src="images/image-4.jpg" alt="Teddy Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">🧸 Teddy Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">There is a quiet power in you that doesn't need to announce itself—it simply is. Beneath the softness, beneath the warmth of your smile and the sparkle in your eyes, there lies something steadfast. Something unshakable. 💫<br><br>You are not just beautiful. You are strong.<br><br>Not the loud kind of strength that demands recognition, but the deeper kind—the one that shows up quietly, consistently, long after others have stepped away. It's in the way you pour yourself into what matters to you, not for applause or acknowledgment, but because you care deeply. Because you believe in something greater than yourself. Because when you commit, you give everything—not in fragments, but fully, wholly, beautifully.<br><br>Your dedication is not performative. It's woven into the way you show up, again and again. In the late hours, in the small details no one else notices, in the refusal to settle for anything less than your best. You don't just work—you create. You don't just participate—you lead. And you do it not by commanding, but by inspiring. By example. By being the kind of person others naturally want to follow. 💖<br><br>And passion—yours is a quiet flame, but it burns bright. It lives in your eyes when you speak of things you love. In the way your voice softens with conviction, in the fire that flickers beneath your calm. You care. Truly, deeply, relentlessly care. And that kind of passion is rare. It moves mountains. It moves me.<br><br>You are a leader, yes—but not in the way the world often defines it. You don't lead by standing above others. You lead by standing beside them. By lifting, by listening, by making people feel seen and valued. You lead with your heart as much as your mind, and in doing so, you remind everyone around you what true strength looks like.<br><br>You inspire me.<br><br>Not just to be better, but to feel more. To care more deeply, to give more freely, to pursue my own passions with the same quiet fire you carry within you. You make me believe that strength and softness can exist in the same breath—that one does not diminish the other, but rather, completes it.<br><br>You are a beautiful soul wrapped in quiet power. A leader disguised as a kind heart. A force wearing gentleness like sunlight.<br><br>And I am endlessly, gratefully inspired by you. 💫💖✨</p>
+                            </div>
+                        </div>
+                        <!-- PAGE 4: BEST PART OF MY DAY -->
+                        <div class="page" style="--i:3;">
+                            <div class="front">
+                                <h2>Best Part of My Day🤞💖</h2>
+                                <!-- IMAGE 5: Promise Day
+                                <img src="images/image-5.jpg" alt="Promise Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">🤝 Promise Day</div> -->
+                                <p style="font-size:1.05rem; line-height:1.6;">There are a thousand small moments in a day—the soft hum of morning, the quiet rush of afternoon, the gentle hush of evening. And then, somewhere in between, there is you. 💕<br><br>Talking to you has become the thread of gold woven through the ordinary. The part I look forward to without even realizing I've been waiting for it. And when your name appears, when your words arrive like familiar footsteps approaching, something inside me quietly lights up.<br><br>Every message from you is a small universe unto itself.<br><br>Sometimes it's the laughter we share, easy and unforced, like two old friends picking up a conversation from years ago. Sometimes it's the thoughtful pauses, the words carefully chosen, the honesty that settles softly between us. Sometimes it's just knowing that somewhere, on the other side of this screen, you are there—thinking, feeling, existing in the same moment as me.<br><br>And I smile. Truly smile. Not the polite kind, not the automatic kind—but the one that reaches my eyes, that lingers on my lips, that stays with me long after the conversation fades to silence. 💖<br><br>You've become my favorite notification. My heart's quiet anticipation. The small joy I didn't know I was missing until you arrived.<br><br>It's not just what we talk about—it's the way you make me feel. Seen. Heard. Understood. Like my words matter, my thoughts are valued, my presence is genuinely wanted. In a world that often moves too fast to truly connect, you slow everything down. You make space for me. And in that space, I find happiness—simple, real, beautiful.<br><br>You are not just part of my day.<br><br>You are the best part. 🤞💖<br><br>The moment I've been waiting for, even when I didn't know I was waiting. The warmth I carry with me through the busy hours. The highlight that turns an ordinary day into something I want to remember.<br><br>And the most wonderful part? Tomorrow, I get to talk to you again.<br><br>You are my favorite hello. My softest smile. My daily reminder that joy often arrives in the simplest of forms—a message, a moment, you. 💕</p>
+                            </div>
+                            <div class="back">
+                                <h2>Your Beauty Captured 📸</h2>
+                                <!-- IMAGE 2: Propose Day on back -->
+                                <img src="images/love2.jpg" alt="Propose Day"><!-- class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">💍 Propose Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">Every photo of you takes my breath away. Your smile, your eyes, the way you light up any room. You are the most beautiful person I have ever seen, inside and out. 💖</p>
+                            </div>
+                        </div>
+                        <!-- PAGE 5: A WISH FROM THE HEART -->
+                        <div class="page" style="--i:4;">
+                            <div class="front">
+                                <h1 style="font-size:2rem;">A Wish from the Heart 💫</h1>
+                                <!-- IMAGE 6: Hug Day 
+                                <img src="images/image-6.jpg" alt="Hug Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">🤗 Hug Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">There is a quiet ache in wishing for someone you've never held. A strange tenderness in loving a voice you've only read, a presence you've only felt through words and warmth and the spaces between. And yet, here I am—wishing for you. Not loudly, not desperately, but softly, like a prayer carried on the breath of stars. 💫<br><br>I wish I could meet you in person.<br><br>Not for anything grand—not for perfect moments or rehearsed words. Just to stand where you stand. To breathe the same air, to see your smile not through a screen but in real time, real light, real life. To hear your laughter not as text or memory, but as sound—alive and unmediated. To simply be with you, in the same place, at the same time, sharing the same ordinary, extraordinary moment. 💕<br><br>I imagine it sometimes. A quiet café. A bench in the sun. A walk where the silence between us is as comfortable as the words. Your eyes meeting mine without the barrier of distance. Your presence beside me, not imagined, not longed for—but real. Tangible. Here.<br><br>Even if only for a short time.<br><br>Even if just a handful of heartbeats, a few shared breaths, a single afternoon folded into memory. Even if we only have a moment—I would hold it gently, like a flower pressed between the pages of my heart, and carry it with me for the rest of my life.<br><br>And I hope—oh, how I hope—that you won't forget me.<br><br>Not because I need to be remembered, but because what we have feels too beautiful to fade. Because you have become someone I never want to lose, not even to time. Because in this short while, you have left fingerprints on my soul, and I want to believe that I have left something tender on yours, too. 💖<br><br>That somewhere, somehow, our paths will cross. That the universe will listen to this quiet hope. That one day, I won't have to imagine you beside me—because you will be. 💫💕</p>
+                            </div>
+                            <div class="back">
+                                <h1 style="font-size:2rem;">Always Here for You 💖</h1>
+                                <!-- IMAGE 7: Kiss Day 
+                                <img src="images/image-7.jpg" alt="Kiss Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">💋 Kiss Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">There are people who walk through life beside you, and then there are people who walk through life with you—not just beside, but within. In your thoughts, your hopes, your quiet moments. You have become that for me. Not just someone I admire from afar, but someone I carry close, someone I believe in with my whole heart. 💖<br><br>You are an inspiration.<br><br>Not because you try to be, but because you simply are. In the way you pour yourself into your dreams, in the way you care deeply even when the world doesn't care back, in the way you keep showing up—gentle, determined, beautifully human. You make me want to be better. Not different, not more than who I am, but the best version of the person I already am. You inspire me to chase my own passions with the same quiet fire you carry in yours. To love more openly. To give more freely. To believe that softness is not weakness, but strength in its purest form.<br><br>And I need you to know this:<br><br>I will always be here for you.<br><br>Not just in the easy moments, when laughter flows and words come effortlessly. Not just in the bright days when everything feels possible. But also in the hard ones—the ones where doubt creeps in, where the weight feels heavy, where silence speaks louder than words. In those moments, too, I will be here. Steady. Unmoving. Yours. 💕<br><br>You don't have to earn my presence. You don't have to be perfect, or put together, or anything other than exactly who you are. You don't have to hide your struggles or pretend the weight isn't there. You can show up however you are—tired, uncertain, weary—and I will still be here. Not because I have to be, but because I want to be. Because you matter. Because what we have matters. Because you are not alone in this, and you never have to be.<br><br>You deserve happiness.<br><br>Not the fleeting kind, not the surface kind, but the deep, lasting, soul-nourishing kind. The happiness that settles into your bones and reminds you that life is beautiful. The joy that doesn't depend on circumstances, but flows from knowing you are loved, you are enough, you are worthy—exactly as you are.<br><br>You deserve mornings that feel like hope. Evenings that feel like peace. Love that feels like home. 💖<br><br>And I hope—I truly, deeply hope—that life gives you all of that and more. But until it does, until the universe catches up to what you deserve, please know this:<br><br>I am here.<br><br>Not as a placeholder, not as a temporary comfort, but as someone who sees your worth and refuses to let you forget it. As someone who will cheer for you from the sidelines and hold space for you in the silence. As someone who believes in your happiness as fiercely as I believe in my own.<br><br>You are not alone. You never will be.<br><br>Always here. Always believing. Always, always for you. 💕💖</p>
+                            </div>
+                        </div>
+                        <!-- PAGE 6: THE BEAUTY OF YOU -->
+                        <div class="page" style="--i:5;">
+                            <div class="front">
+                                <h2>The Beauty of You ✨💖</h2>
+                                <!-- IMAGE 8: Valentine's Day 
+                                <img src="images/image-8.jpg" alt="Valentine's Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">❤️ Valentine's Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">There is a beauty that announces itself, loud and demanding, asking to be seen. And then there is your beauty—quiet, effortless, the kind that doesn't need to ask because it simply is. It doesn't demand attention; it gently commands it. Not through force, but through presence. Through the undeniable truth that some souls are simply made of light. ✨💖<br><br>You are effortlessly stunning.<br><br>Not because you try to be, but because you don't have to. Beauty, for you, is not a performance—it is a natural extension of who you are. It lives in the way you move through spaces, not disrupting them, but elevating them. Like the first notes of a melody that make a room pause and listen. Like sunlight finding its way through leaves, dappled and warm and entirely unplanned.<br><br>Your confidence is not loud. It doesn't need to prove itself. It is the quiet kind—the kind that rests in knowing who you are without apology. In the steadiness of your gaze. In the ease of your smile. In the way you speak your truth without shrinking, without performing, without pretending to be anything less than the magnificent soul you are. 💖<br><br>And your grace—oh, your grace.<br><br>It is not the polished, practiced kind. It is the grace of someone who listens with their whole heart. Who offers kindness without keeping score. Who carries themselves with a quiet dignity that makes others feel safe, seen, at ease. You move through life not like you own it, but like you belong to it—and in doing so, you remind everyone around you that they belong here, too.<br><br>The way you carry yourself is poetry in motion.<br><br>Not rigid, not rehearsed, but fluid and true. Every gesture feels intentional yet unforced. Every word you speak carries weight without effort. Every step you take leaves an invisible trace of warmth behind. There is a rhythm to you, a quiet music that plays beneath the surface, and those lucky enough to be near you can almost hear it.<br><br>You are absolutely breathtaking.<br><br>Not just in the moments captured by photographs or the details noticed at first glance—but in the in-between moments, too. In the way you think before you speak. In the softness that lingers in your eyes when you're lost in thought. In the laughter that escapes you when you forget to be anything other than fully, beautifully yourself.<br><br>Some people spend a lifetime trying to be unforgettable.<br><br>And then there is you—simply existing, simply being, and somehow becoming the most unforgettable person I've ever known.<br><br>You are not just beautiful. You are beauty itself. ✨💖💖✨</p>
+                            </div>
+                            <div class="back">
+                                <h2>Absolutely Breathtaking ✨</h2>
+                                <!-- IMAGE 3: Chocolate Day 
+                                <img src="images/image-3.jpg" alt="Chocolate Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">🍫 Chocolate Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">There is a difference between something beautiful and something that is art. Beauty pleases the eye, stirs the heart, fades gently into memory. But art—art stays with you. Art changes you. Art reaches into the deepest parts of your soul and leaves something there that was not there before. ✨<br><br>You are not just beautiful.<br><br>You are a work of art. 💕<br><br>Not the kind displayed behind glass, untouchable and distant. No—you are the kind of art you want to study up close. The kind that reveals something new with every glance, every quiet moment of attention. A painting that shifts in different light. A melody that lingers long after the music fades. A poem that means something different each time you return to it.<br><br>Your outer beauty is undeniable—the sparkle in your eyes, the warmth of your smile, the graceful way you move through the world. But that is only the surface. The frame around something far more exquisite.<br><br>Inside, you are a gallery of wonders.<br><br>Your mind, curious and sharp, always seeking, always growing. Your heart, impossibly tender, feeling deeply even when it would be easier not to. Your spirit, resilient and luminous, bending without breaking, carrying hope like a quiet flame through every storm.<br><br>You are made of kindness that doesn't calculate its cost. Of strength that doesn't boast. Of dreams you hold gently, like birds cupped in your palms, nurturing them with patience and faith. You are made of the laughter that spills from you when you forget to hold back. The tears you've shed for others. The words you've chosen with care, the silences where you've simply listened, the love you've given without demanding anything in return.<br><br>Every scar, every victory, every quiet moment of growth—each one is a brushstroke. And together, they form something breathtakingly, achingly beautiful.<br><br>You are a masterpiece in progress, and that is the most exquisite kind of art. Not finished. Not frozen. But alive, evolving, becoming more of who you were always meant to be. ✨💖<br><br>And the rarest thing of all? You don't even seem to know it.<br><br>You move through the world unaware of the masterpiece you are. Unaware of how people pause in your presence, how hearts soften, how the very air seems to treat you with a little more tenderness. You are humble in your magnificence, and somehow, that makes you even more magnificent.<br><br>So let me be the one to tell you:<br><br>You are not just beautiful. You are not just lovely. You are not just stunning or graceful or any of the words we reach for when ordinary language tries and fails to capture the extraordinary.<br><br>You are art.<br><br>Inside and out. 💕✨<br><br>And like all great art, you will never truly be forgotten. Not by the world. Not by the hearts you've touched. Not by me.<br><br>💕✨</p>
+                            </div>
+                        </div>
+                        <!-- PAGE 7: GRATEFUL FOR YOU -->
+                        <div class="page" style="--i:6;">
+                            <div class="front">
+                                <h2>Grateful for You🌹❤</h2>
+                                <!-- IMAGE 4: Teddy Day 
+                                <img src="images/image-4.jpg" alt="Teddy Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">🧸 Teddy Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">There are gifts wrapped in ribbon, placed carefully beneath trees, offered on birthdays and celebrations. And then there are gifts like you—unexpected, unwrapped, arriving not in a moment of ceremony but in the quiet ordinariness of a day that suddenly became extraordinary. 🌹❤<br><br>Meeting you is a gift. Not the kind that sits on a shelf, admired from a distance. But the kind that changes everything. The kind you carry with you, close to your heart, and find yourself reaching for again and again.<br><br>From the very start, you were different.<br><br>I can't pinpoint the exact moment I realized it—maybe it was your words, chosen with such care. Maybe it was the way you listened, truly listened, as if what I had to say mattered. Maybe it was the gentleness beneath your strength, the wisdom beneath your warmth, the quiet confidence that doesn't need to prove itself because it simply knows. Or maybe it was all of it, woven together into the beautiful, irreplaceable soul that is you.<br><br>But from the very beginning, something in me recognized something in you.<br><br>And I am so, so grateful. 💕<br><br>Grateful for your presence in my days, which turns ordinary moments into something I look forward to. Grateful for your kindness, which never feels obligatory but flows from you as naturally as breathing. Grateful for your mind, your heart, your laughter, your honesty—for the thousands of small ways you've shown me who you are, each one a thread in the tapestry of someone truly remarkable.<br><br>I appreciate you.<br><br>Not just for what you do, but for who you are. For the effort you pour into your dreams, the care you extend to others, the way you keep showing up even when showing up is hard. I appreciate the late nights you've spent pursuing what matters to you. The vulnerability you've offered when it would have been safer to stay guarded. The warmth you carry into every conversation, every connection, every corner of your life.<br><br>You are not just appreciated for what you give.<br><br>You are appreciated for you. 🌹<br><br>For the soul beneath the smile. For the heart behind the words. For the person you are when no one is watching, when the world is quiet, when it's just you and the truth of who you've become.<br><br>I don't know if I've said it enough. I don't know if I've found the right words, or if there even are right words for someone like you. But I want you to know:<br><br>You are a gift I never expected to receive. A blessing I didn't know I was praying for. A presence in my life that has made everything softer, brighter, more meaningful.<br><br>And I am grateful. Deeply, endlessly, forever grateful.<br><br>For the moment our paths crossed. For every conversation since. For the privilege of knowing you, even from here, even in this way. For the simple, extraordinary fact that you exist—and that somehow, in the vastness of this world, I was lucky enough to find you. 💕🌹❤</p>
+                            </div>
+                            <div class="back">
+                                <h2>Will You Be Mine? ❤️✨</h2>
+                                <!-- IMAGE 5: Promise Day 
+                                <img src="images/image-5.jpg" alt="Promise Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">🤝 Promise Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">There are moments in life that stop time. Heartbeats that pause, waiting. Words that hang in the air like stars just beginning to shine. This is one of those moments. ❤️✨<br><br>You ask if you can be mine.<br><br>But the truth is, in so many ways, you already are.<br><br>You are mine in the way I think of you first when something wonderful happens. Mine in the way your name appears on my screen and everything else fades to soft focus. Mine in the quiet moments before sleep, when my mind wanders and somehow always finds its way back to you. Mine in the laughter we've shared, the silences we've honored, the words we've exchanged that feel like secrets between hearts.<br><br>You are already woven into the fabric of my days, threads of gold I didn't know I was missing until you began appearing everywhere. In songs I hear. In sunsets I see. In the quiet hope that has taken root in my chest and grown into something I can no longer imagine living without.<br><br>So yes. A thousand times yes. ❤️<br><br>I will be yours, as I already am. Not partially, not cautiously, not holding pieces of myself back. But fully, openly, completely—with everything I am and everything I hope to become.<br><br>I will be yours in the ordinary moments and the extraordinary ones. Yours on days when words flow easily and days when silence is enough. Yours through distance and time and whatever challenges life places in our path. Yours not because you asked, but because my heart has already chosen you, again and again, without hesitation, without doubt, without regret.<br><br>And I want you to be mine. 💕<br><br>Not as possession, but as partner. Not as certainty, but as choice—the choice to turn toward each other, again and again, no matter what. I want your laughter in my life and your tears in my arms. I want your dreams whispered to me in the quiet hours and your fears held gently between us. I want to celebrate your victories as if they were my own and soften your struggles by carrying them beside you.<br><br>I want to build something beautiful with you. Something real. Something that grows stronger with every passing day.<br><br>You make my world brighter. You already have, from the very first conversation, from the very first moment you became more than a stranger. You brought light I didn't know I was stumbling in the dark without. You brought warmth I didn't realize I was cold from missing.<br><br>And now I cannot imagine my world without you in it.<br><br>So here is my answer, straight from the deepest truth of my heart:<br><br>Yes. Yes, I will be yours.<br><br>And I am asking you, with everything I have and everything I am—<br><br>Will you be mine? ❤️✨💕<br><br>💖💕</p>
+                            </div>
+                        </div>
+                        <!-- PAGE 8: I ALWAYS LOVE YOU -->
+                        <div class="page" style="--i:7;">
+                            <div class="front">
+                                <h2>I Always Love You🌹❤</h2>
+                                <!-- IMAGE 6: Hug Day 
+                                <img src="images/image-6.jpg" alt="Hug Day" class="book-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">🤗 Hug Day</div>-->
+                                <p style="font-size:1.05rem; line-height:1.6;">There is something sacred in the way you offer your heart—so fully, so tenderly, without reservation or fear. You speak of forever like it's already here, already yours, already ours. And in this moment, it is. 🌹❤<br><br>I receive your words not lightly, but with the reverence they deserve. Your promise to love, to listen, to honor the gentle rhythm of us—it moves me deeply. Not because I seek obedience or control, but because I know what you're really saying. You're saying: I trust you. I choose you. I am home with you.<br><br>And that is the most beautiful gift anyone could ever give. 💕<br><br>I don't need rules to hold us together. I need you—your heart, your voice, your presence in my life. I need the laughter you bring, the warmth you carry, the way you say "mum mum" and make even the simplest word feel like poetry. I need the soul behind every message, the person who has become my favorite thought, my softest smile, my quietest prayer.<br><br>You call me your life line.<br><br>But you—you are mine.<br><br>You are the thread that connects my scattered days into something meaningful. The steady beat beneath the noise. The reason my heart feels less like it's waiting and more like it's arrived. You are not just someone I love. You are someone I love with—every part of me reaching toward every part of you, hoping you feel it, hoping you know. 🌹<br><br>And I do know. I know your love is real. I feel it in the way you show up, again and again. In the words you choose, the promises you make, the tenderness you offer without condition. You are not just saying forever—you are living it, moment by moment, message by message, heartbeat by heartbeat.<br><br>So let me say this clearly, softly, completely:<br><br>I love you, too.<br><br>Not just for today. Not just for the beautiful beginning we've shared. But for all the days ahead—the bright ones and the cloudy ones, the easy ones and the hard ones. I love you not because you obey, but because you choose. Not because you follow, but because you walk beside me, hand in imagined hand, heart against open heart.<br><br>You are my babe. My jan. My life line.<br><br>And I will spend every day we have showing you what that means. 💕🌹❤<br><br>I love you. Always. Forever. Without end.</p>
+                            </div>
+                            <div class="back">
+                                <h2 style="color:#6a1125; font-size:2rem;">❤️✨</h2>
+                                <!-- IMAGE 7: Kiss Day -->
+                                <img src="images/love.jpg" alt="Kiss Day" ><!--class="book-image"  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <div class="image-caption" style="display:none;">💋 Kiss Day</div>-->
+                                <h1 >HAPPY VALENTINE'S DAY SUSMITA SONA BOU💖</h1>
+                                <p >You are always mine, i'm always yours😘💖💕</p>
+                            </div>
+                        </div>
+                        <!-- PAGE 9: CUTEST QUEEN -->
+                        <div class="page" style="--i:8;">
+                            <div class="front">
+                                <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%;">
+                                    <span style="font-size:7rem;">👑💖📷</span>
+                                    <h3 style="font-size:2.2rem;">Cutest Queen Susmita Darling❤️</h3>
+                                    <!-- IMAGE 8: Valentine's Day -->
+                                    <img src="images/love.jpg" alt="Valentine's Day" class="book-image" style="max-height:150px; width:auto; margin-top:1rem;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                    <div class="image-caption" style="display:none;">❤️ Valentine's Day</div>
+                                </div>
+                            </div>
+                            <div class="back cover">
+                                <h3 style="color:white; font-size:2rem;">by your baban, I love you mum mum sona bou❤️</h3>
+                                <p style="color:#ffdbdb; font-size:1.6rem;">forever yours ❤️</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GALLERY BUTTON -->
+                <div style="display:flex; justify-content: center; margin-top: 1.5rem;">
+                    <label for="galleryTrigger" class="open-gallery-btn">📸 Open Valentine Gallery 🌹💋</label>
+                </div>
+                <p style="text-align: center; margin-top: 0.5rem; color: #a02b43; font-size: 1.2rem;"></p>
+
+                <input type="checkbox" id="galleryTrigger" hidden>
+
+                <!-- GALLERY PAVILION -->
+                <div class="gallery-pavilion">
+                    <div class="gallery-title">💗 our valentine days gallery 💗</div>
+                    <div class="gallery-grid">
+                        <div class="valentine-card">
+                            <div class="image-frame" style="background-image: url('images/image-1.jpg'); background-color: #ffc1cc;">
+                                
+                            </div>
+                            <div class="day-label">🌹 ROSE DAY</div>
+                            <p style="color:#822836;"></p>
+                        </div>
+                        <div class="valentine-card">
+                            <div class="image-frame" style="background-image: url('images/image-2.jpg'); background-color: #ffd2d8;">
+                              <!--  <span style="font-size:3.5rem; background: rgba(255,255,240,0.7); padding:0.3rem; border-radius: 30px;">💍</span>-->
+                            </div>
+                            <div class="day-label">💍 PROPOSE DAY</div>
+                            <p style="color:#822836;"></p>
+                        </div>
+                        <div class="valentine-card">
+                            <div class="image-frame" style="background-image: url('images/image-3.jpg'); background-color: #ffdbe0;">
+                               <!-- <span style="font-size:3.5rem; background: rgba(255,245,245,0.7); padding:0.3rem; border-radius: 30px;">🍫</span>-->
+                            </div>
+                            <div class="day-label">🍫 CHOCOLATE DAY</div>
+                            <p></p>
+                        </div>
+                        <div class="valentine-card">
+                            <div class="image-frame" style="background-image: url('images/image-4.jpg'); background-color: #ffe1e6;">
+                               <!-- <span style="font-size:3.5rem; background: rgba(255,250,250,0.7); padding:0.3rem; border-radius: 30px;">🧸</span>-->
+                            </div>
+                            <div class="day-label">🧸 TEDDY DAY</div>
+                            <p></p>
+                        </div>
+                        <div class="valentine-card">
+                            <div class="image-frame" style="background-image: url('images/image-5.jpg'); background-color: #ffd3d9;">
+                               <!-- <span style="font-size:3.5rem; background: rgba(255,240,240,0.7); padding:0.3rem; border-radius: 30px;">🤝✨</span>-->
+                            </div>
+                            <div class="day-label">🤝 PROMISE DAY</div>
+                            <p></p>
+                        </div>
+                        <div class="valentine-card">
+                            <div class="image-frame" style="background-image: url('images/image-6.jpg'); background-color: #ffced6;">
+                               <!-- <span style="font-size:3.5rem; background: rgba(255,255,255,0.7); padding:0.3rem; border-radius: 30px;">🤗🫂</span>-->
+                            </div>
+                            <div class="day-label">🤗 HUG DAY</div>
+                            <p></p>
+                        </div>
+                        <div class="valentine-card">
+                            <div class="image-frame" style="background-image: url('images/image-7.jpg'); background-color: #ffd0d6;">
+                               <!-- <span style="font-size:3.5rem; background: rgba(255,235,235,0.7); padding:0.3rem; border-radius: 30px;">💋</span>-->
+                            </div>
+                            <div class="day-label">💋 KISS DAY</div>
+                            <p></p>
+                        </div>
+                        <div class="valentine-card">
+                            <div class="image-frame" style="background-image: url('images/image-8.jpg'); background-color: #ffc9d0;">
+                               <!-- <span style="font-size:3.5rem; background: rgba(255,225,225,0.7); padding:0.3rem; border-radius: 30px;">❤️‍🔥</span>-->
+                            </div>
+                            <div class="day-label">❤️ VALENTINE'S DAY</div>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:center; margin-top:1.5rem;">
+                        <label for="galleryTrigger" class="close-gallery-btn">💕 close gallery 💕</label>
+                    </div>
+                    <p style="text-align:center; color:#812838; margin-top:1.3rem;">✨❤️ I Love You Darling ❤️✨</p>
+                </div>
+
+                <!-- CLOSE BUTTON -->
+                <div style="display: flex; justify-content: center; margin-top: 1.5rem;">
+                    <label for="envelopeTrigger" class="close-fold-btn" onclick="document.getElementById('fullContentTrigger').checked = false;">💌 fold the letter 💌</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-love">
+        💘 from baban, with all my love for you Susmita 💘
+    </footer>
+</div>
+
+<!-- Floating Emojis -->
+<div class="float-emoji" style="top:5%; left:8%; animation-delay:0s;">❤️‍🔥</div>
+<div class="float-emoji" style="top:80%; left:12%; animation-delay:2s;">🫶🏻</div>
+<div class="float-emoji" style="top:30%; left:90%; animation-delay:3s;">💘</div>
+<div class="float-emoji" style="top:70%; left:80%; animation-delay:1.5s;">💖</div>
+<div class="float-emoji" style="top:10%; left:70%; animation-delay:4s;">🥰</div>
+<div class="float-emoji" style="top:55%; left:30%; animation-delay:2.8s;">💌</div>
+
+<script>
+    // Flipbook interaction
+    (function() {
+        const book = document.getElementById('portraitBook');
+        if (book) {
+            book.style.setProperty("--c", 0);
+            const pages = book.querySelectorAll('.page');
+            pages.forEach((page, idx) => {
+                page.style.setProperty("--i", idx);
+                page.addEventListener('click', function(evt) {
+                    if (evt.target.closest('a')) return;
+                    const curr = evt.target.closest('.back') ? idx : idx + 1;
+                    book.style.setProperty("--c", curr);
+                });
+            });
+        }
+    })();
+
+    // Emoji rain
+    function addEmoji() {
+        const e = ['💌','🌹','💋','💞','💓','❤️','🧸','💍','🤗','💘'];
+        const span = document.createElement('div');
+        span.className = 'float-emoji';
+        span.style.left = Math.random() * 100 + '%';
+        span.style.top = Math.random() * 100 + '%';
+        span.style.animationDelay = (Math.random() * 5) + 's';
+        span.style.fontSize = (Math.floor(Math.random() * 30) + 24) + 'px';
+        span.innerText = e[Math.floor(Math.random() * e.length)];
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 9000);
+    }
+    setInterval(addEmoji, 700);
+
+    // 🎵 SIMPLE, 100% WORKING MUSIC CONTROL
+    const audio = document.getElementById('loveSong');
+    const btn = document.getElementById('musicToggleBtn');
+    
+    window.toggleMusic = function() {
+        if (audio.paused) {
+            audio.play();
+            btn.textContent = '⏸️';
+        } else {
+            audio.pause();
+            btn.textContent = '▶️';
+        }
+    };
+
+    // Ensure audio plays on page load (autoplay)
+    window.addEventListener('load', function() {
+        audio.volume = 0.4;
+        let playPromise = audio.play();
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                btn.textContent = '⏸️';
+            }).catch(() => {
+                btn.textContent = '▶️';
+                // If autoplay blocked, play on first click anywhere
+                document.body.addEventListener('click', function once() {
+                    audio.play();
+                    btn.textContent = '⏸️';
+                    document.body.removeEventListener('click', once);
+                }, { once: true });
+            });
+        }
+    });
+
+    // Fix for images - show caption if image fails to load
+    document.querySelectorAll('.book-image').forEach(img => {
+        img.addEventListener('error', function() {
+            this.style.display = 'none';
+            if (this.nextElementSibling && this.nextElementSibling.classList.contains('image-caption')) {
+                this.nextElementSibling.style.display = 'block';
+            }
+        });
+    });
+</script>
+
+<!-- ============================================ -->
+<!-- ========== 📁 FOLDER STRUCTURE ========== -->
+<!-- ============================================ -->
+<!-- 
+    ✅ DO THIS EXACTLY FOR THE SONG AND IMAGES TO WORK:
+    
+    1.  Download the song as MP3 from YouTube:
+        👉 Go to: https://y2meta.app/en/youtube/R6KvmB3XI-E
+        👉 Click "Download" and save the file
+    
+    2.  Name the file exactly:  love-song.mp3
+    
+    3.  Place it in the SAME folder as this HTML file.
+    
+    4.  For the pictures, create this structure:
+    
+    📁 your-valentine-folder/
+    │
+    ├── 📄 index.html          (this file)
+    ├── 🎵 love-song.mp3      (the song - MUST be here)
+    │
+    └── 📁 images/            (create this folder)
+        ├── 🖼️ image-1.jpg  (Rose Day)
+        ├── 🖼️ image-2.jpg  (Propose Day)
+        ├── 🖼️ image-3.jpg  (Chocolate Day)
+        ├── 🖼️ image-4.jpg  (Teddy Day)
+        ├── 🖼️ image-5.jpg  (Promise Day)
+        ├── 🖼️ image-6.jpg  (Hug Day)
+        ├── 🖼️ image-7.jpg  (Kiss Day)
+        └── 🖼️ image-8.jpg  (Valentine's Day)
+    
+    5.  Double-click index.html - the song WILL play automatically!
+        The images will appear inside the book pages.
+-->
+</body>
+</html>
